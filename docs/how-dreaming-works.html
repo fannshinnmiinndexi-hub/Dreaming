@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Dreaming Remembers</title>
+<style>
+:root { --deep: #0d2b3a; --foam: #f1fafc; --card: #ffd166; --coral: #ff8f70; --mint: #7fe0c0; --moon: #ffe9a8;
+  --display: ui-rounded, "SF Pro Rounded", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --body: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #061a28; color: var(--deep); font: 18px/1.6 var(--body); }
+h1, h2, h3 { font-family: var(--display); line-height: 1.12; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.6rem, 7vw, 4.6rem); font-weight: 750; letter-spacing: -.03em; }
+h2 { font-size: clamp(1.9rem, 4.6vw, 3rem); font-weight: 720; letter-spacing: -.02em; margin-bottom: .6rem; }
+h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: .35rem; }
+p { margin: 0 0 1rem; max-width: 64ch; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+code { font: 600 .88em ui-monospace, "Cascadia Code", Consolas, monospace; }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; border-radius: 6px; }
+section, header { padding: clamp(56px, 9vw, 104px) clamp(18px, 5vw, 48px); }
+.in { max-width: 1000px; margin: 0 auto; }
+.lead { font-size: 1.2rem; }
+.big { margin-top: 2rem; }
+/* The page sinks: each chapter is a step deeper in the sea. */
+header { background: #dff1f6; padding-bottom: 0; }
+.c1 { background: #eaf6f8; } .c2 { background: #d8edf2; } .c3 { background: #c0e1ea; } .c4 { background: #9fcfdc; }
+.c5 { background: #1c6079; } .c6 { background: #17546b; } .c7 { background: #12475e; } .c8 { background: #0e3b50; }
+.c9 { background: #0b3145; } .c10 { background: #09293b; } .c11 { background: #082231; } .c12 { background: #061a28; }
+.dk { color: var(--foam); --panel: #ffffff17; --line: #ffffff38; }
+.lt { --panel: #ffffff; --line: #0d2b3a2b; }
+.panel { background: var(--panel); border-radius: 18px; padding: 22px; }
+details { margin-top: 1.6rem; border-radius: 14px; background: var(--panel); max-width: 76ch; }
+summary { cursor: pointer; padding: 14px 18px; font-weight: 650; }
+details > div { padding: 0 18px 16px; } details p:last-child { margin-bottom: 0; }
+/* cover */
+.toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 1.4rem 0 1.8rem; }
+.toc a { display: block; padding: 7px 14px; border-radius: 99px; background: #fff; text-decoration: none; font-size: .95rem; font-weight: 600; }
+.toc a:hover { background: var(--card); }
+.cover { display: block; width: calc(100% + 2 * clamp(18px, 5vw, 48px)); margin: 0 calc(-1 * clamp(18px, 5vw, 48px)); height: clamp(440px, 58vw, 680px); }
+.cl { font: 700 19px var(--display); }
+/* a memory card, used everywhere */
+.mem { background: var(--card); color: var(--deep); border-radius: 12px; padding: 14px 16px; }
+/* 1 comic */
+.two { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.scene h3 { margin-bottom: 14px; }
+.say { display: flex; gap: 12px; align-items: end; margin-bottom: 14px; }
+.say.r { flex-direction: row-reverse; }
+.say svg { width: 58px; height: 70px; flex: none; }
+.say p { margin: 0; background: #d8edf2; border-radius: 16px 16px 16px 4px; padding: 10px 14px; line-height: 1.4; }
+.say.r p { background: var(--mint); border-radius: 16px 16px 4px 16px; }
+/* 2 journey */
+.steps { display: grid; gap: 14px; counter-reset: s; }
+.steps li { display: grid; grid-template-columns: 74px 1fr; gap: 18px; align-items: center; background: #fff; border-radius: 18px; padding: 16px 20px; position: relative; }
+.steps li + li::before { content: ""; position: absolute; left: 55px; top: -15px; width: 4px; height: 16px; background: var(--deep); opacity: .35; }
+.steps svg { width: 74px; height: 74px; } .steps p { margin: 0; }
+.who { display: inline-block; font-size: .85rem; font-weight: 650; padding: 1px 10px; border-radius: 99px; margin-left: 8px; vertical-align: 2px; }
+.who.y { background: var(--coral); } .who.h { background: var(--mint); } .who.p { background: #c9d6ee; }
+/* 3 anatomy */
+.anat { display: grid; gap: 22px; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; }
+.anat .mem { padding: 24px; font-size: 1.08rem; box-shadow: 0 14px 30px #0d2b3a26; }
+.anat .mem p { margin: 0 0 10px; } .anat .mem p:last-child { margin: 0; }
+.tag { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--deep); color: #fff; font: 700 14px var(--display); margin-right: 8px; }
+.anat li { margin-bottom: 12px; padding-left: 36px; position: relative; } .anat li .tag { position: absolute; left: 0; top: 1px; }
+.kinds { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); margin-top: 18px; }
+.kinds li { background: #ffffffb8; border-radius: 14px; padding: 14px 16px; line-height: 1.45; }
+.kinds b { display: block; font-family: var(--display); font-size: 1.1rem; }
+/* 4 levels */
+.scale { display: grid; grid-template-columns: minmax(0, 330px) minmax(0, 1fr); gap: 34px; align-items: center; }
+.scale svg { width: 100%; max-width: 330px; }
+.s6 { fill: #0b3145; } .s5 { fill: #12475e; } .s4 { fill: #1c6079; } .s3 { fill: #4496ae; } .s2 { fill: #c0e1ea; } .s1 { fill: var(--card); }
+.lv { width: 100%; border-collapse: collapse; } .lv td, .lv th { text-align: left; padding: 9px 10px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.4; }
+.lv i { display: inline-block; width: 14px; height: 14px; border-radius: 4px; margin-right: 8px; vertical-align: -1px; }
+.lv td:nth-child(2) { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sim { margin-top: 2rem; background: #fff; border-radius: 20px; padding: clamp(16px, 3vw, 26px); }
+.bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 14px 0; }
+button { font: 650 1rem var(--body); color: var(--deep); border: 0; cursor: pointer; }
+.btn { background: var(--mint); border-radius: 12px; padding: 11px 18px; min-height: 46px; } .btn:hover { background: #5fd2ad; } .btn.q { background: #d8edf2; }
+#msg { min-height: 3.2em; margin: 0 0 12px; font-weight: 600; }
+.sea { border-radius: 14px; overflow: hidden; }
+.fl { display: grid; grid-template-columns: 84px 1fr; align-items: center; gap: 10px; padding: 8px 12px; min-height: 58px; }
+.fl > b { font-family: var(--display); font-size: .98rem; }
+.fl > div { display: flex; flex-wrap: wrap; gap: 6px; }
+.fl button { background: var(--card); border-radius: 8px; padding: 6px 10px; font-size: .88rem; font-weight: 600; min-height: 34px; }
+.fl button:hover { background: #ffe19b; } .fl button.new { box-shadow: 0 0 0 3px var(--coral); }
+.fl .old { border: 2px dashed #ffffff80; border-radius: 8px; padding: 4px 9px; font-size: .85rem; color: var(--foam); }
+/* 5 search */
+.dive { display: grid; gap: 4px; }
+.dive li { display: grid; grid-template-columns: 140px 1fr; gap: 16px; padding: 16px 20px; align-items: center; background: var(--panel); }
+.dive li:first-child { border-radius: 18px 18px 0 0; } .dive li:last-child { border-radius: 0 0 18px 18px; }
+.dive li:nth-child(2) { margin-left: 3%; } .dive li:nth-child(3) { margin-left: 6%; } .dive li:nth-child(4) { margin-left: 9%; }
+.dive b { font-family: var(--display); font-size: 1.1rem; color: var(--card); }
+.three { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
+.rank li { counter-increment: r; background: #ffffff1c; border-radius: 10px; padding: 8px 12px; margin-top: 8px; line-height: 1.35; }
+.rank { counter-reset: r; } .rank li::before { content: counter(r) ". "; font-weight: 700; color: var(--card); }
+.rank .hit { background: var(--card); color: var(--deep); } .rank .hit::before { color: inherit; }
+/* 6 fading */
+.moons { display: flex; flex-wrap: wrap; gap: 14px 30px; margin: 1.2rem 0; } .moons li { display: flex; gap: 10px; align-items: center; }
+.moonback { fill: #ffffff1f; } .moon { fill: var(--moon); }
+.chart { width: 100%; height: auto; display: block; }
+.gl { stroke: #ffffff30; } .ax { fill: #cfe4eb; font: 19px var(--body); }
+.l1, .l2 { fill: none; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; } .l1 { stroke: #8fcbd9; } .l2, .jump { stroke: var(--card); } .jump { stroke-width: 3; stroke-dasharray: 5 6; }
+.d2 { fill: var(--card); } .lb1, .lb2 { font: 650 20px var(--body); } .lb1 { fill: #a9dbe7; } .lb2 { fill: var(--card); }
+/* 7 rules */
+.rules { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); }
+.rules li { background: var(--panel); border-radius: 18px; padding: 22px; display: grid; grid-template-columns: 64px 1fr; gap: 18px; }
+.rules svg { width: 64px; height: 64px; } .rules p { margin: 0 0 .6rem; line-height: 1.5; } .rules p:last-child { margin: 0; }
+.why { color: var(--card); font-weight: 650; }
+.check { margin-top: 2rem; background: var(--foam); color: var(--deep); border-radius: 20px; padding: clamp(18px, 3vw, 28px); }
+.check blockquote { margin: 0 0 16px; padding: 14px 18px; border-radius: 12px; background: #d8edf2; font-size: 1.1rem; }
+.check input { width: 100%; font: 1.05rem var(--body); padding: 12px 14px; border: 2px solid #0d2b3a80; border-radius: 12px; color: inherit; background: #fff; }
+.check label { font-weight: 650; display: block; margin-bottom: 6px; }
+#verdict { margin: 14px 0; padding: 12px 16px; border-radius: 12px; font-weight: 650; background: #d8edf2; max-width: none; }
+#verdict.ok { background: var(--mint); } #verdict.no { background: var(--coral); }
+/* 8 chain */
+.chain { display: grid; gap: 14px; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 10px 0 28px; }
+.chain li { background: var(--foam); color: var(--deep); border-radius: 14px; padding: 14px; position: relative; display: flex; flex-direction: column; gap: 6px; line-height: 1.35; }
+.chain li + li::before { content: ""; position: absolute; left: -15px; top: 50%; width: 16px; height: 5px; background: var(--mint); }
+.chain span { flex: 1; } .chain small { font-size: .85rem; } .chain .changed { background: var(--card); } .chain .bad { background: var(--coral); } .chain .bad::before { background: none !important; border-top: 5px dotted var(--coral); }
+.chain em { font-style: normal; font-weight: 700; font-size: .92rem; }
+/* 9 neighbours */
+.isles { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); }
+.isles li { background: var(--panel); border-radius: 18px; padding: 20px; } .isles svg { width: 56px; height: 56px; display: block; margin-bottom: 10px; } .isles p { margin: 0; line-height: 1.5; }
+/* 10 table */
+.wrap { overflow-x: auto; }
+.can { border-collapse: collapse; width: 100%; min-width: 560px; } .can th, .can td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; line-height: 1.4; }
+.can thead th { font-family: var(--display); } .can thead svg { width: 44px; height: 52px; display: block; } .can td { width: 23%; }
+.can .yes { color: var(--mint); font-weight: 700; } .can .no { color: #a9c4cf; }
+.honest { display: grid; gap: 14px; } .honest li { background: var(--panel); border-left: 0; border-radius: 16px; padding: 18px 20px; } .honest p { margin: 0; }
+.quiz details { margin-top: 12px; } .gl2 { display: grid; gap: 0 34px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); margin: 0; }
+.gl2 div { padding: 12px 0; border-bottom: 1px solid var(--line); } .gl2 dt { font-weight: 700; color: var(--card); } .gl2 dd { margin: 0; line-height: 1.5; }
+@media (max-width: 760px) { .anat, .scale { grid-template-columns: 1fr; } .scale svg { max-width: 260px; } .chain { grid-template-columns: 1fr; } .chain li + li::before { left: 28px; top: -15px; width: 5px; height: 16px; } .chain .bad::before { border-top: 0; border-left: 5px dotted var(--coral); }
+  .steps li { grid-template-columns: 56px 1fr; padding: 14px; } .steps svg { width: 56px; height: 56px; } .steps li + li::before { left: 40px; } .dive li { grid-template-columns: 1fr; gap: 2px; } .fl { grid-template-columns: 66px 1fr; padding: 8px; } .rules li { grid-template-columns: 48px 1fr; padding: 18px; } .rules svg { width: 48px; height: 48px; } body { font-size: 17px; } }
+@media (prefers-reduced-motion: no-preference) { .fl button.new { animation: drop .45s ease-out; } @keyframes drop { from { transform: translateY(-16px); opacity: .2; } } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print { section, header { break-inside: avoid; } .sim, .check { display: none; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="bot" viewBox="0 0 100 120"><path d="M50 22V8" stroke="#0d2b3a" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="7" r="6" fill="#ff8f70"/><rect x="14" y="22" width="72" height="54" rx="20" fill="#fff" stroke="#0d2b3a" stroke-width="5"/><circle cx="37" cy="47" r="6.5" fill="#0d2b3a"/><circle cx="63" cy="47" r="6.5" fill="#0d2b3a"/><path d="M41 61q9 7 18 0" fill="none" stroke="#0d2b3a" stroke-width="4" stroke-linecap="round"/><rect x="25" y="80" width="50" height="36" rx="13" fill="#7fe0c0" stroke="#0d2b3a" stroke-width="5"/><path d="M25 92 10 100M75 92l15 8" stroke="#0d2b3a" stroke-width="5" stroke-linecap="round"/></symbol><symbol id="nia" viewBox="0 0 100 120"><path d="M20 50q-6 34 4 44h52q10-10 4-44z" fill="#40261c"/><circle cx="50" cy="46" r="29" fill="#e9b48c" stroke="#0d2b3a" stroke-width="5"/><path d="M20 44q2-34 30-34t30 34q-12-14-28-16-20 2-32 16z" fill="#40261c" stroke="#0d2b3a" stroke-width="4" stroke-linejoin="round"/><circle cx="40" cy="50" r="4.5" fill="#0d2b3a"/><circle cx="60" cy="50" r="4.5" fill="#0d2b3a"/><path d="M42 61q8 7 16 0" fill="none" stroke="#0d2b3a" stroke-width="4" stroke-linecap="round"/><path d="M26 116q0-34 24-34t24 34z" fill="#ff8f70" stroke="#0d2b3a" stroke-width="5" stroke-linejoin="round"/></symbol></defs></svg>
+
+<header><div class="in">
+<h1>How Dreaming remembers</h1>
+<p class="lead" style="margin-top:1rem">Dreaming gives an AI helper a memory. This page explains how it works and why it was built that way. You don't need to know anything about computers to read it.</p>
+<nav class="toc" aria-label="Chapters"><a href="#why">Why it exists</a><a href="#day">One day</a><a href="#card">One memory</a><a href="#levels">Seven levels</a><a href="#find">Finding</a><a href="#fade">Fading</a><a href="#rules">The rules</a><a href="#log">The logbook</a><a href="#around">Around the memory</a><a href="#who">Who decides</a><a href="#limits">What it can't do</a><a href="#quiz">Quiz and words</a></nav>
+</div><svg class="cover" viewBox="0 0 1200 680" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Nia and her helper in a small boat. Below them the sea has seven layers, and yellow memory cards float near the top and sink toward the bottom."><rect width="1200" height="680" fill="#dff1f6"/><circle cx="770" cy="84" r="40" fill="#fff6d8"/><rect y="304" width="1200" height="32" fill="#8fcbd9"/><text x="372" y="325.0" class="cl" fill="#0d2b3a">Level 1</text><rect y="334" width="1200" height="42" fill="#66b0c4"/><text x="372" y="360.0" class="cl" fill="#0d2b3a">Level 2</text><rect y="374" width="1200" height="48" fill="#4496ae"/><text x="372" y="403.0" class="cl" fill="#0d2b3a">Level 3</text><rect y="420" width="1200" height="54" fill="#2b7a94"/><text x="372" y="452.0" class="cl" fill="#eaf7fb">Level 4</text><rect y="472" width="1200" height="58" fill="#1c6079"/><text x="372" y="506.0" class="cl" fill="#eaf7fb">Level 5</text><rect y="528" width="1200" height="60" fill="#12475e"/><text x="372" y="563.0" class="cl" fill="#eaf7fb">Level 6</text><rect y="586" width="1200" height="96" fill="#0b3145"/><text x="372" y="628" class="cl" fill="#eaf7fb">Level 7</text><path d="M0 304q25-14 50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0V306H0z" fill="#8fcbd9"/><use href="#nia" x="508" y="148" width="112" height="134"/><use href="#bot" x="606" y="142" width="112" height="134"/><path d="M452 250h316q-22 66-74 66H526q-52 0-74-66z" fill="#ff8f70" stroke="#0d2b3a" stroke-width="6" stroke-linejoin="round"/><path d="M462 272h296" stroke="#0d2b3a" stroke-width="4" opacity=".35"/><g transform="translate(560 326) rotate(-6)" opacity="1"><rect width="54" height="38" rx="6" fill="#ffd166"/><path d="M8 13h38M8 24h26" stroke="#0d2b3a" stroke-width="3" stroke-linecap="round" opacity=".55"/></g><g transform="translate(664 340) rotate(9)" opacity="1"><rect width="54" height="38" rx="6" fill="#ffd166"/><path d="M8 13h38M8 24h26" stroke="#0d2b3a" stroke-width="3" stroke-linecap="round" opacity=".55"/></g><g transform="translate(500 378) rotate(5)" opacity="0.95"><rect width="54" height="38" rx="6" fill="#ffd166"/><path d="M8 13h38M8 24h26" stroke="#0d2b3a" stroke-width="3" stroke-linecap="round" opacity=".55"/></g><g transform="translate(742 382) rotate(-9)" opacity="0.95"><rect width="54" height="38" rx="6" fill="#ffd166"/><path d="M8 13h38M8 24h26" stroke="#0d2b3a" stroke-width="3" stroke-linecap="round" opacity=".55"/></g><g transform="translate(612 430) rotate(-4)" opacity="0.85"><rect width="54" height="38" rx="6" fill="#ffd166"/><path d="M8 13h38M8 24h26" stroke="#0d2b3a" stroke-width="3" stroke-linecap="round" opacity=".55"/></g><g transform="translate(548 482) rotate(11)" opacity="0.72"><rect width="54" height="38" rx="6" fill="#ffd166"/><path d="M8 13h38M8 24h26" stroke="#0d2b3a" stroke-width="3" stroke-linecap="round" opacity=".55"/></g><g transform="translate(700 488) rotate(-6)" opacity="0.72"><rect width="54" height="38" rx="6" fill="#ffd166"/><path d="M8 13h38M8 24h26" stroke="#0d2b3a" stroke-width="3" stroke-linecap="round" opacity=".55"/></g><g transform="translate(630 540) rotate(7)" opacity="0.55"><rect width="54" height="38" rx="6" fill="#ffd166"/><path d="M8 13h38M8 24h26" stroke="#0d2b3a" stroke-width="3" stroke-linecap="round" opacity=".55"/></g><g transform="translate(520 612) rotate(-10)" opacity="0.38"><rect width="54" height="38" rx="6" fill="#ffd166"/><path d="M8 13h38M8 24h26" stroke="#0d2b3a" stroke-width="3" stroke-linecap="round" opacity=".55"/></g><g transform="translate(724 618) rotate(5)" opacity="0.38"><rect width="54" height="38" rx="6" fill="#ffd166"/><path d="M8 13h38M8 24h26" stroke="#0d2b3a" stroke-width="3" stroke-linecap="round" opacity=".55"/></g></svg></header>
+
+<section class="c1 lt" id="why"><div class="in">
+<h2>1. The helper that forgot everything</h2>
+<p class="lead">Meet Nia. She is learning the drums, and she talks with an AI helper most days. The helper is clever, but it has a problem: when a chat ends, it forgets the whole thing.</p>
+<div class="two big">
+<div class="panel scene"><h3>Without a memory</h3>
+<div class="say"><svg aria-hidden="true"><use href="#nia"/></svg><p>Hi! How should I practise today?</p></div>
+<div class="say r"><svg aria-hidden="true"><use href="#bot"/></svg><p>Hello! Practise what?</p></div>
+<div class="say"><svg aria-hidden="true"><use href="#nia"/></svg><p>The drums. I told you yesterday…</p></div></div>
+<div class="panel scene"><h3>With Dreaming</h3>
+<div class="say"><svg aria-hidden="true"><use href="#nia"/></svg><p>Hi! How should I practise today?</p></div>
+<div class="say r"><svg aria-hidden="true"><use href="#bot"/></svg><p>The spring show is in three weeks. Shall we work on the fast part you found hard?</p></div>
+<div class="say"><svg aria-hidden="true"><use href="#nia"/></svg><p>Yes, let's do that!</p></div></div>
+</div>
+<p class="big"><b>So Dreaming is a notebook that the helper reads before each chat.</b> The hard part is keeping a notebook that stays honest, stays tidy after years, and still belongs to Nia. The rest of this page is about how it does those three things.</p>
+<p>Nia and her memories are made up for this page.</p>
+</div></section>
+
+<section class="c2 lt" id="day"><div class="in">
+<h2>2. One day, from talking to remembering</h2>
+<p class="lead">Three workers share the job. <span class="who y" style="margin:0">Nia</span> is in charge. <span class="who h" style="margin:0">The helper</span> thinks and writes. <span class="who p" style="margin:0">The program</span> is an ordinary computer program that follows fixed rules, like a careful referee.</p>
+<ol class="steps big">
+<li><svg viewBox="0 0 74 74" aria-hidden="true"><rect x="4" y="12" width="44" height="30" rx="12" fill="#ff8f70"/><path d="M16 40v12l12-11z" fill="#ff8f70"/><rect x="28" y="30" width="42" height="28" rx="12" fill="#7fe0c0"/><path d="M58 56v11L46 57z" fill="#7fe0c0"/></svg><div><h3>They talk <span class="who y">Nia</span><span class="who h">Helper</span></h3><p>Just a normal chat. Nobody has to do anything special.</p></div></li>
+<li><svg viewBox="0 0 74 74" aria-hidden="true"><rect x="13" y="6" width="48" height="62" rx="7" fill="#c9d6ee"/><path d="M23 21h28M23 32h28M23 43h28M23 54h17" stroke="#0d2b3a" stroke-width="4" stroke-linecap="round"/></svg><div><h3>Every line is copied down <span class="who p">Program</span></h3><p>The program keeps a full copy of the chat and gives every line a number. This copy is the <b>record</b>. It is the proof for everything that comes later.</p></div></li>
+<li><svg viewBox="0 0 74 74" aria-hidden="true"><rect x="8" y="20" width="46" height="36" rx="7" fill="#ffd166"/><path d="M17 32h26M17 43h16" stroke="#0d2b3a" stroke-width="4" stroke-linecap="round"/><path d="M42 50 63 16l7 5-21 33-9 4z" fill="#7fe0c0" stroke="#0d2b3a" stroke-width="3" stroke-linejoin="round"/></svg><div><h3>Nia says “summarize” <span class="who h">Helper</span></h3><p>The helper reads the record and picks what is worth keeping. It writes each thing on its own small card. “Good morning” gets no card. “I'm going to play in the spring show” does.</p></div></li>
+<li><svg viewBox="0 0 74 74" aria-hidden="true"><circle cx="31" cy="31" r="21" fill="#fff" stroke="#0d2b3a" stroke-width="6"/><path d="m47 47 19 19" stroke="#0d2b3a" stroke-width="9" stroke-linecap="round"/><path d="m21 31 8 8 13-16" fill="none" stroke="#1c9a72" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3>The cards are checked <span class="who p">Program</span></h3><p>The program compares every quote with the record, letter by letter. If one is wrong, it refuses the cards and the helper has to fix them.</p></div></li>
+<li><svg viewBox="0 0 74 74" aria-hidden="true"><rect x="8" y="8" width="58" height="16" rx="5" fill="#8fcbd9"/><rect x="8" y="29" width="58" height="16" rx="5" fill="#2b7a94"/><rect x="8" y="50" width="58" height="16" rx="5" fill="#0b3145"/><rect x="25" y="4" width="20" height="13" rx="3" fill="#ffd166"/><rect x="38" y="31" width="20" height="13" rx="3" fill="#ffd166"/></svg><div><h3>Nia says “wrap up” <span class="who h">Helper</span><span class="who p">Program</span></h3><p>The helper decides where each new card goes, and what should make room. The program checks the whole plan. Either all of it happens, or none of it does.</p></div></li>
+<li><svg viewBox="0 0 74 74" aria-hidden="true"><path d="M8 52h58" stroke="#0d2b3a" stroke-width="5" stroke-linecap="round"/><path d="M18 52a19 19 0 0 1 38 0z" fill="#ffd166"/><path d="M37 12v10M12 24l7 7M62 24l-7 7" stroke="#ffb020" stroke-width="5" stroke-linecap="round"/></svg><div><h3>Next morning <span class="who h">Helper</span></h3><p>A new chat starts. The helper first reads the small set of cards that matters most right now.</p></div></li>
+</ol>
+<p class="big"><b>Nothing is put into memory by a timer.</b> If Nia doesn't summarize a chat, it never becomes a memory. If she forgets a day, that day simply waits.</p>
+</div></section>
+
+<section class="c3 lt" id="card"><div class="in">
+<h2>3. What one memory looks like</h2>
+<p class="lead">A memory is one small card about one thing. Every card has the same parts, so anyone can check it.</p>
+<div class="anat big">
+<div class="mem"><p><span class="tag">1</span><b>12 March: Wants to play in the spring show</b></p><p><span class="tag">2</span>Plan, open</p><p><span class="tag">3</span>Topics: drums, school show</p><p><span class="tag">4</span>Nia said 「I want to play the drums in the spring show」.</p><p><span class="tag">5</span>From: chat of 12 March, line 3</p></div>
+<ul>
+<li><span class="tag">1</span><b>Date and title.</b> When it happened, and what it is about.</li>
+<li><span class="tag">2</span><b>Kind.</b> What sort of memory it is, and whether it is finished.</li>
+<li><span class="tag">3</span><b>Topics.</b> Labels that make it easier to find.</li>
+<li><span class="tag">4</span><b>The words.</b> The marks 「 」 mean “she said exactly this”.</li>
+<li><span class="tag">5</span><b>The source.</b> The exact line in the record that proves it.</li>
+</ul></div>
+<h3 class="big">There are six kinds</h3>
+<ul class="kinds">
+<li><b>Event</b>Something that happened. “Her drumstick broke at practice.”</li>
+<li><b>Fact</b>Something that stays true for a while. “Her cat is called Biscuit.”</li>
+<li><b>Person</b>Someone in her life. “Tom is her drum teacher.”</li>
+<li><b>Plan</b>Something she means to do. “Play in the spring show.”</li>
+<li><b>Question</b>Something she hasn't decided. “Should she join a band?”</li>
+<li><b>Idea</b>Something she made up. “Sleepy drumming: playing as softly as you can.”</li>
+</ul>
+<p class="big"><b>When things change, the old card isn't rubbed out.</b> If Nia gets a new teacher, a new card is written and the two are tied together: “replaced by” and “replaces”. So the helper knows what is true now, and can still see what used to be true.</p>
+</div></section>
+
+<section class="c4 lt" id="levels"><div class="in">
+<h2>4. Seven levels, like the sea</h2>
+<p class="lead">You can't think about everything you know at once. Some things are on your mind today, and others are deep down until something reminds you. Dreaming copies that idea with seven levels.</p>
+<div class="scale big">
+<svg viewBox="0 0 330 330" role="img" aria-label="Six squares drawn to scale. Each level holds four times as much as the one above it."><rect class="sq s6" x="4" y="4.0" width="320.0" height="320.0" rx="12.0"/><rect class="sq s5" x="4" y="164.0" width="160.0" height="160.0" rx="6.0"/><rect class="sq s4" x="4" y="244.0" width="80.0" height="80.0" rx="3.0"/><rect class="sq s3" x="4" y="284.0" width="40.0" height="40.0" rx="1.5"/><rect class="sq s2" x="4" y="304.0" width="20.0" height="20.0" rx="1.5"/><rect class="sq s1" x="4" y="314.0" width="10.0" height="10.0" rx="1.5"/></svg>
+<div class="wrap"><table class="lv"><thead><tr><th>Level</th><th>Holds about</th><th>What it's for</th></tr></thead><tbody>
+<tr><td><i style="background:#ffd166"></i>1</td><td>3 pages</td><td>What matters most now. Read before every chat.</td></tr>
+<tr><td><i style="background:#c0e1ea"></i>2</td><td>10 pages</td><td>Easy to reach with a little looking.</td></tr>
+<tr><td><i style="background:#4496ae"></i>3</td><td>40 pages</td><td>The deepest level the helper sorts by thinking.</td></tr>
+<tr><td><i style="background:#1c6079"></i>4</td><td>160 pages</td><td>Not needed lately.</td></tr>
+<tr><td><i style="background:#12475e"></i>5</td><td>650 pages</td><td>Not needed for longer.</td></tr>
+<tr><td><i style="background:#0b3145"></i>6</td><td>2,600 pages</td><td>Hardly ever needed.</td></tr>
+<tr><td><i style="background:none;border:2px dashed #0d2b3a"></i>7</td><td>No limit</td><td>The archive. Opened only when Nia asks.</td></tr>
+</tbody></table></div></div>
+<p class="big"><b>The squares are drawn to scale.</b> Each level holds four times as much as the one above. Level 1 is the tiny yellow square in the corner. It is small on purpose: the helper reads all of it before every chat, and nobody wants to read a whole library just to say hello.</p>
+<div class="two">
+<div class="panel"><h3>Levels 1 to 3: thinking</h3><p>These cards get used a lot, so the helper reads them and decides. A worry about tomorrow may matter more than ten cards about lunch, and it takes some understanding to see that.</p></div>
+<div class="panel"><h3>Levels 4 to 6: a simple rule</h3><p>There are too many cards here to think about each one. When a level is full, the program moves down the card that was used longest ago.</p></div>
+</div>
+<div class="sim" id="sim"><h3>Try it: be the memory</h3>
+<p>This is a tiny sea with room for only a few cards. Live some days and watch the old cards sink. Then <b>press any card below level 1</b> to remember it.</p>
+<div class="bar"><button class="btn" id="day1" type="button">Live one day</button><button class="btn" id="day7" type="button">Live a week</button><button class="btn q" id="again" type="button">Start again</button></div>
+<p id="msg" role="status">Press “Live one day” to begin.</p>
+<div class="sea" id="seaBox"></div>
+<noscript><p>This toy needs JavaScript, but the rest of the page works without it.</p></noscript>
+<p style="margin:14px 0 0">In this toy, the oldest card always sinks first. In the real one, the helper chooses on levels 1 to 3, and a remembered card comes back at the next wrap-up.</p></div>
+<details><summary>For the curious: how the sizes are really counted</summary><div><p>Computers that work with language count in <b>tokens</b>, which are pieces of words. The six limits are 1,024, 4,096, 16,384, 65,536, 262,144 and 1,048,576 tokens. The page numbers above are rough: about three quarters of an English word per token and 300 words on a page.</p></div></details>
+</div></section>
+
+<section class="c5 dk" id="find"><div class="in">
+<h2>5. How the helper finds a memory</h2>
+<p class="lead">Think of looking for a lost toy. You check your pockets, then your room, and only then the attic. The helper goes down one step at a time too, and stops as soon as it has what it needs.</p>
+<ol class="dive big">
+<li><b>Level 1</b><span>Already read. It knows these cards when the chat starts.</span></li>
+<li><b>Levels 2 and 3</b><span>Reads them, or looks for a word in them.</span></li>
+<li><b>Levels 4 to 6</b><span>Too much to read, so it searches, one level at a time.</span></li>
+<li><b>Level 7</b><span>Only if Nia asks it to look in the archive.</span></li>
+</ol>
+<h3 class="big">A search is two detectives working together</h3>
+<p>Say the helper searches for “drum show”. One detective looks for the <b>same words</b>. The other looks for the <b>same meaning</b>, even when the words are different. Then their lists are put together, and cards that both of them ranked high come out on top.</p>
+<div class="three">
+<div class="panel"><h3>Same words</h3><ol class="rank"><li class="hit">Wants to play in the spring show</li><li>Drumstick broke before practice</li><li>Drew a poster for the book show</li></ol></div>
+<div class="panel"><h3>Same meaning</h3><ol class="rank"><li>Nervous about playing in front of people</li><li class="hit">Wants to play in the spring show</li><li>Drumstick broke before practice</li></ol></div>
+<div class="panel"><h3>Together</h3><ol class="rank"><li class="hit">Wants to play in the spring show</li><li>Drumstick broke before practice</li><li>Nervous about playing in front of people</li></ol></div>
+</div>
+<details><summary>For the curious: how two lists become one</summary><div><p>Each card gets 1 ÷ (60 + its place) points from each list, and the points are added. First and second place give 1/61 + 1/62, about 0.033. A card that is first on only one list gets 1/61, about 0.016. So being found by both detectives beats winning with just one. This is called <b>reciprocal rank fusion</b>. The word detective is <b>BM25</b>, and the meaning detective is a small <b>embedding model</b> that runs on Nia's own computer.</p></div></details>
+</div></section>
+
+<section class="c6 dk" id="fade"><div class="in">
+<h2>6. Fading, and why remembering helps</h2>
+<p class="lead">Dreaming shows how fresh a memory is with a moon. A full moon means it was used lately. The longer nobody needs it, the thinner the moon gets.</p>
+<ul class="moons"><li><svg class="mn" viewBox="0 0 44 44" width="44" height="44" aria-hidden="true"><circle class="moonback" cx="22" cy="22" r="20"/><path class="moon" d="M22 2 A20 20 0 0 1 22 42 A20.00 20 0 0 1 22 2 Z"/></svg>Just used</li><li><svg class="mn" viewBox="0 0 44 44" width="44" height="44" aria-hidden="true"><circle class="moonback" cx="22" cy="22" r="20"/><path class="moon" d="M22 2 A20 20 0 0 1 22 42 A10.00 20 0 0 1 22 2 Z"/></svg>Fading</li><li><svg class="mn" viewBox="0 0 44 44" width="44" height="44" aria-hidden="true"><circle class="moonback" cx="22" cy="22" r="20"/><path class="moon" d="M22 2 A20 20 0 0 1 22 42 A0.00 20 0 0 1 22 2 Z"/></svg>Half faded</li><li><svg class="mn" viewBox="0 0 44 44" width="44" height="44" aria-hidden="true"><circle class="moonback" cx="22" cy="22" r="20"/><path class="moon" d="M22 2 A20 20 0 0 1 22 42 A10.00 20 0 0 0 22 2 Z"/></svg>Mostly faded</li><li><svg class="mn" viewBox="0 0 44 44" width="44" height="44" aria-hidden="true"><circle class="moonback" cx="22" cy="22" r="20"/><path class="moon" d="M22 2 A20 20 0 0 1 22 42 A16.80 20 0 0 0 22 2 Z"/></svg>Nearly gone from mind</li></ul>
+<div class="two big" style="align-items:center">
+<div class="panel" style="padding:14px"><svg viewBox="0 0 670 330" class="chart" role="img" aria-label="Chance of being needed over 180 nights. Never remembered, it falls to 51%. Remembered on night 60, it jumps back to 100% and only falls to 75%.">
+<line class="gl" x1="70" x2="610" y1="30" y2="30"/><text class="ax" x="60" y="37" text-anchor="end">100%</text><line class="gl" x1="70" x2="610" y1="135" y2="135"/><text class="ax" x="60" y="142" text-anchor="end">75%</text><line class="gl" x1="70" x2="610" y1="240" y2="240"/><text class="ax" x="60" y="247" text-anchor="end">50%</text><text class="ax" x="70" y="278" text-anchor="middle">0</text><text class="ax" x="250" y="278" text-anchor="middle">60</text><text class="ax" x="430" y="278" text-anchor="middle">120</text><text class="ax" x="610" y="278" text-anchor="middle">180</text><text class="ax" x="340" y="318" text-anchor="middle">nights</text>
+<polyline class="l1" points="70.0,30.0 79.0,34.6 88.0,39.1 97.0,43.5 106.0,47.9 115.0,52.1 124.0,56.2 133.0,60.3 142.0,64.3 151.0,68.2 160.0,72.0 169.0,75.7 178.0,79.4 187.0,83.0 196.0,86.5 205.0,90.0 214.0,93.4 223.0,96.7 232.0,100.0 241.0,103.2 250.0,106.4 259.0,109.5 268.0,112.5 277.0,115.5 286.0,118.4 295.0,121.3 304.0,124.1 313.0,126.9 322.0,129.7 331.0,132.4 340.0,135.0 349.0,138.9 358.0,142.8 367.0,146.7 376.0,150.5 385.0,154.2 394.0,158.0 403.0,161.6 412.0,165.3 421.0,168.9 430.0,172.4 439.0,175.9 448.0,179.4 457.0,182.8 466.0,186.2 475.0,189.5 484.0,192.8 493.0,196.0 502.0,199.2 511.0,202.3 520.0,205.4 529.0,208.5 538.0,211.5 547.0,214.4 556.0,217.3 565.0,220.2 574.0,223.0 583.0,225.8 592.0,228.5 601.0,231.2 610.0,233.8"/><line class="jump" x1="250.0" x2="250.0" y1="106.4" y2="30"/><polyline class="l2" points="250.0,30.0 259.0,33.4 268.0,36.7 277.0,40.0 286.0,43.3 295.0,46.4 304.0,49.6 313.0,52.7 322.0,55.7 331.0,58.7 340.0,61.6 349.0,64.5 358.0,67.4 367.0,70.2 376.0,73.0 385.0,75.7 394.0,78.4 403.0,81.1 412.0,83.7 421.0,86.3 430.0,88.9 439.0,91.4 448.0,93.8 457.0,96.3 466.0,98.7 475.0,101.1 484.0,103.4 493.0,105.7 502.0,108.0 511.0,110.3 520.0,112.5 529.0,114.7 538.0,116.9 547.0,119.0 556.0,121.1 565.0,123.2 574.0,125.3 583.0,127.3 592.0,129.3 601.0,131.3 610.0,133.2"/>
+<circle class="d2" cx="250.0" cy="30" r="8"/>
+<text class="lb2" x="268.0" y="20">Remembered on night 60</text>
+<text class="lb2" x="618.0" y="140">75%</text><text class="lb1" x="618.0" y="241">51%</text><text class="lb1" x="85.0" y="190">Never remembered</text></svg></div>
+<div><h3>The same memory, two stories</h3><p>The blue line is a card nobody ever needs again. After 180 nights, its chance of being needed has dropped to about 51%.</p><p>The yellow line is the same card, but on night 60 Nia asked about it. It jumps back to the top, and from then on it fades <b>more slowly</b>. After 180 nights it is still at about 75%.</p></div></div>
+<p class="big"><b>You know this from school.</b> If you practise a song today and again next week, it sticks better than if you practise it twice today. Remembering something just as it starts to slip away is what makes it strong.</p>
+<p>Fading never means deleting. What fades is the chance that you'll need the card, not the card itself.</p>
+<details><summary>For the curious: the formula, and when it's used</summary><div><p>The chance is <code>R = 1 / (1 + t / (9 × S))</code>. Here <code>t</code> is the nights since the last use, and <code>S</code> is how strong the memory is. A new memory starts at S = 30, so after 30 nights its chance is 90%. Remembering it makes S bigger, and the longer you waited, the bigger the jump. If a memory goes unused for a very long time, S slowly shrinks again.</p><p>For now, the formula draws the moons and helps choose what goes into dreams. The rule that moves cards down on levels 4 to 6 is still the simple one, “used longest ago goes first”. The formula can take over once a test shows that it does better.</p></div></details>
+</div></section>
+
+<section class="c7 dk" id="rules"><div class="in">
+<h2>7. The rules that never bend</h2>
+<p class="lead">These are the heart of Dreaming. Everything else could be built differently, but without these it would be a different thing.</p>
+<ul class="rules big">
+<li><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 14h16v18q0 14-14 18l-3-6q8-3 8-10H8zM36 14h16v18q0 14-14 18l-3-6q8-3 8-10h-7z" fill="#ffd166"/></svg><div><h3>Your words stay your words</h3><p>If a card says Nia said something, she really said exactly that.</p><p><span class="why">Why:</span> small changes add up. “I might” can turn into “I will”, and soon the notebook is about someone else.</p></div></li>
+<li><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="18" cy="46" r="11" fill="none" stroke="#7fe0c0" stroke-width="6"/><circle cx="46" cy="18" r="11" fill="none" stroke="#7fe0c0" stroke-width="6"/><path d="m27 37 10-10" stroke="#7fe0c0" stroke-width="6" stroke-linecap="round"/></svg><div><h3>Every memory shows its proof</h3><p>Each card points to the exact lines it came from.</p><p><span class="why">Why:</span> when someone asks “how do you know that?”, there must be a better answer than “I just do”.</p></div></li>
+<li><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 12h34v24H20l-8 9v-9H6z" fill="#8fcbd9"/><path d="M58 24H44v16H28v10h18l8 8v-8h4z" fill="#ff8f70"/></svg><div><h3>An opinion is not a fact</h3><p>If the helper thinks “Nia seems shy”, that can only be kept as “the helper said this, and Nia answered that”. It can never become a fact about her.</p><p><span class="why">Why:</span> nobody should be told who they are by a machine's guess.</p></div></li>
+<li><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6v36M18 30l14 15 14-15" fill="none" stroke="#ffd166" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 56h48" stroke="#8fcbd9" stroke-width="6" stroke-linecap="round"/></svg><div><h3>Memories sink, they aren't thrown away</h3><p>Forgetting means moving down. Even the bottom level keeps everything. A card only comes back up when someone remembers it.</p><p><span class="why">Why:</span> you can't know today what will matter in ten years.</p></div></li>
+<li><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 8v44M14 52h36M10 18h44" stroke="#eaf7fb" stroke-width="5" stroke-linecap="round"/><path d="M2 36 11 18l9 18a9 9 0 0 1-18 0zM44 36l9-18 9 18a9 9 0 0 1-18 0z" fill="#7fe0c0"/></svg><div><h3>Think where it matters, use rules where it doesn't</h3><p>The helper judges the few cards on top. A plain rule looks after the thousands below.</p><p><span class="why">Why:</span> judging takes time and care, so it is spent where it changes tomorrow's chat.</p></div></li>
+<li><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 5 56 14v18q0 18-24 28Q8 50 8 32V14z" fill="#c9d6ee"/><path d="m21 32 8 8 15-17" fill="none" stroke="#0d2b3a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3>Don't just trust, check</h3><p>The helper writes, but a program with fixed rules has to agree. If one part of a plan is wrong, none of it happens.</p><p><span class="why">Why:</span> clever helpers make mistakes too. A simple check doesn't get tired, and nobody can talk it round.</p></div></li>
+<li><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="22" cy="22" r="14" fill="none" stroke="#ff8f70" stroke-width="7"/><path d="m32 32 24 24M46 46l7-7M53 53l6-6" stroke="#ff8f70" stroke-width="7" stroke-linecap="round"/></svg><div><h3>It belongs to the person</h3><p>Nia decides when to summarize and wrap up. Only she can hide a card, approve a repair or go back to an earlier day.</p><p><span class="why">Why:</span> it is her life in there.</p></div></li>
+<li><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="28" width="40" height="30" rx="7" fill="#ffd166"/><path d="M20 28v-8a12 12 0 0 1 24 0v8" fill="none" stroke="#ffd166" stroke-width="6"/><circle cx="32" cy="42" r="5" fill="#0d2b3a"/></svg><div><h3>Private unless you say so</h3><p>Every card starts private. A card is marked “public” only when Nia asks for it.</p><p><span class="why">Why:</span> forgetting to lock a door shouldn't be how secrets get out.</p></div></li>
+</ul>
+<div class="check"><h3>Try it: be the quote checker</h3><p>This is the line in the record:</p>
+<blockquote>I might play the drums in the spring show, if Tom says I'm ready.</blockquote>
+<label for="quote">Write what the card says Nia said:</label><input id="quote" autocomplete="off" spellcheck="false" value="play the drums in the spring show">
+<p id="verdict" role="status">Type a quote to check it.</p>
+<div class="bar"><button class="btn q" type="button" data-q="I might play the drums">I might play the drums</button><button class="btn q" type="button" data-q="I will play the drums">I will play the drums</button><button class="btn q" type="button" data-q="if Tom says I'm ready">if Tom says I'm ready</button></div>
+<p style="margin:0"><b>Notice something:</b> “play the drums in the spring show” passes, although it leaves out “I might”. The program can tell that the words are real. It can't tell that the card left out the doubt. That part is up to the helper, and to Nia.</p></div>
+</div></section>
+
+<section class="c8 dk" id="log"><div class="in">
+<h2>8. The logbook nobody can secretly change</h2>
+<p class="lead">Every change to the memory is written as a new line in a logbook. Lines are only added, never rubbed out. The levels are worked out by reading the logbook from the beginning, so the logbook is the real memory.</p>
+<p>Each line also carries a short secret-looking code. The code is made from the words on that line <b>and the code of the line before it</b>. That ties the lines together like a chain.</p>
+<h3 class="big">An honest logbook</h3><ol class="chain"><li class=""><b>Line 1</b><span>Nia's cat is called Biscuit</span><small>Code before me: <code>000000</code></small><small>My code: <code>d83fd8</code></small></li><li class=""><b>Line 2</b><span>Nia plans to play in the spring show</span><small>Code before me: <code>d83fd8</code></small><small>My code: <code>239107</code></small></li><li class=""><b>Line 3</b><span>Nia's drumstick broke</span><small>Code before me: <code>239107</code></small><small>My code: <code>14dca5</code></small></li><li class=""><b>Line 4</b><span>Nia got a new drumstick</span><small>Code before me: <code>14dca5</code></small><small>My code: <code>e8f734</code></small></li></ol>
+<h3>Someone secretly changed line 2</h3><ol class="chain"><li class=""><b>Line 1</b><span>Nia's cat is called Biscuit</span><small>Code before me: <code>000000</code></small><small>My code: <code>d83fd8</code></small></li><li class=" changed"><b>Line 2</b><span>Nia plans to quit the drums</span><small>Code before me: <code>d83fd8</code></small><small>My code: <code>00d006</code></small></li><li class="bad"><b>Line 3</b><span>Nia's drumstick broke</span><small>Code before me: <code>239107</code></small><small>My code: <code>14dca5</code></small><em>The codes don't match</em></li><li class=""><b>Line 4</b><span>Nia got a new drumstick</span><small>Code before me: <code>14dca5</code></small><small>My code: <code>e8f734</code></small></li></ol>
+<p>New words make a new code. But line 3 still remembers the old one, so the chain breaks and the program notices. To hide the change you would have to rewrite every line after it too.</p>
+<p><b>The logbook also works like a time machine.</b> To go back to how things were on Tuesday, Nia adds a line that says “leave out what came after Tuesday”. Even the going back can be undone.</p>
+<details><summary>For the curious: what the codes are</summary><div><p>They are <b>hashes</b>, made with a method called SHA-256. The codes above are real ones, cut down to six characters. The same words always give the same code, and changing a single letter gives a completely different one. Banks and many other systems use the same idea.</p></div></details>
+</div></section>
+
+<section class="c9 dk" id="around"><div class="in">
+<h2>9. What lives around the memory</h2>
+<p class="lead">Beside the sea there are six islands. They use memories, but none of them can sneak something into the memory. That's why a dream can be as silly as it likes.</p>
+<ul class="isles big">
+<li><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M36 6a22 22 0 1 0 14 34A20 20 0 0 1 36 6z" fill="#ffe9a8"/><circle cx="46" cy="14" r="3" fill="#ffe9a8"/></svg><h3>Dreams</h3><p>Nia says “have a good dream”, and the helper mixes today's memories with a few old, faded ones into a strange little story. It is just for fun, and dreams fade within weeks.</p></li>
+<li><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M12 52V6" stroke="#eaf7fb" stroke-width="5" stroke-linecap="round"/><path d="M14 8h32l-8 10 8 10H14z" fill="#7fe0c0"/></svg><h3>Milestones</h3><p>The big turning points: “She played her first show.” Each one points to the memories that led to it. It only goes in if Nia agrees.</p></li>
+<li><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="10" y="5" width="38" height="46" rx="5" fill="#ff8f70"/><path d="M18 5v46" stroke="#0b3145" stroke-width="4"/><path d="M26 18h14M26 27h10" stroke="#0b3145" stroke-width="4" stroke-linecap="round"/></svg><h3>Diary</h3><p>The helper's own diary about their days together. It is written only when Nia asks.</p></li>
+<li><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="7" y="7" width="42" height="42" rx="8" fill="#c9d6ee"/><circle cx="28" cy="23" r="8" fill="#0b3145"/><path d="M14 44q2-13 14-13t14 13z" fill="#0b3145"/></svg><h3>Profile</h3><p>A portrait of Nia, in her own account. The helper may suggest a line, and she says yes or no.</p></li>
+<li><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M28 28 10 12M28 28 47 14M28 28 14 46M28 28l18 16" stroke="#8fcbd9" stroke-width="4"/><circle cx="28" cy="28" r="9" fill="#ffd166"/><g fill="#8fcbd9"><circle cx="10" cy="12" r="6"/><circle cx="47" cy="14" r="6"/><circle cx="14" cy="46" r="6"/><circle cx="46" cy="44" r="6"/></g></svg><h3>People</h3><p>A map of the people in her life, with the closest ones drawn nearest to her.</p></li>
+<li><svg viewBox="0 0 56 56" aria-hidden="true"><path d="m6 14 5 5 9-10M6 32l5 5 9-10" fill="none" stroke="#7fe0c0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 15h22M28 33h22M28 49h22" stroke="#eaf7fb" stroke-width="5" stroke-linecap="round"/><circle cx="13" cy="49" r="4" fill="#eaf7fb"/></svg><h3>Task list</h3><p>Things to do. When a task is finished, the next wrap-up may mark its plan as done too, and has to say which task it means.</p></li>
+</ul></div></section>
+
+<section class="c10 dk" id="who"><div class="in">
+<h2>10. Who is allowed to do what</h2>
+<div class="wrap big"><table class="can"><thead><tr><th></th><th><svg aria-hidden="true"><use href="#nia"/></svg>Nia</th><th><svg aria-hidden="true"><use href="#bot"/></svg>The helper</th><th><svg viewBox="0 0 44 52" aria-hidden="true"><rect x="3" y="8" width="38" height="36" rx="7" fill="#c9d6ee"/><path d="m12 25 7 7 13-14" fill="none" stroke="#0d2b3a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>The program</th></tr></thead><tbody>
+<tr><th>Start a summary or wrap-up</th><td class="yes">Yes</td><td class="no">When she asks</td><td class="no">No</td></tr>
+<tr><th>Write memory cards</th><td class="no">By talking</td><td class="yes">Yes</td><td class="no">Checks them</td></tr>
+<tr><th>Sort levels 1 to 3</th><td class="no">No</td><td class="yes">Yes</td><td class="no">Checks it</td></tr>
+<tr><th>Sink cards on levels 4 to 6</th><td class="no">No</td><td class="no">No</td><td class="yes">Yes</td></tr>
+<tr><th>Repair a wrong card</th><td class="yes">Yes, or approves it</td><td class="no">Suggests, or fixes levels 1 to 3 at wrap-up if she said so</td><td class="no">Checks it</td></tr>
+<tr><th>Hide a card (“seal” it)</th><td class="yes">Yes</td><td class="no">No</td><td class="no">No</td></tr>
+<tr><th>Go back to an earlier day</th><td class="yes">Yes</td><td class="no">No</td><td class="no">Checks it</td></tr>
+<tr><th>Delete a dream or milestone</th><td class="yes">Yes</td><td class="no">No</td><td class="no">No</td></tr>
+</tbody></table></div>
+<p class="big"><b>Look at the pattern.</b> The helper has ideas, the program checks them, and Nia has the last word. And whatever any of them does is written in the logbook, so nobody can change the story quietly.</p>
+</div></section>
+
+<section class="c11 dk" id="limits"><div class="in">
+<h2>11. What it can't do</h2>
+<p class="lead">A system that is honest about memories should be honest about itself.</p>
+<ul class="honest big">
+<li><h3>It can check words, but not fairness</h3><p>A quote can be exact while the sentence around it gives the wrong idea. You saw that with the quote checker.</p></li>
+<li><h3>It only knows what was said and kept</h3><p>If Nia never talks about something, or never summarizes that chat, the memory doesn't have it.</p></li>
+<li><h3>It can miss something that is there</h3><p>Searching with very different words, or in another language, may not find the right card the first time.</p></li>
+<li><h3>Stored at home doesn't mean nobody else sees it</h3><p>The memory's files are on Nia's own computer. But most AI helpers run on a company's computers, so the cards a helper reads are sent there as part of the chat, like everything else she types.</p></li>
+<li><h3>The helper isn't a person who knows her</h3><p>It reads good notes. That can feel like being known, and it can be really useful. It isn't the same as a friend who was there.</p></li>
+</ul></div></section>
+
+<section class="c12 dk" id="quiz"><div class="in">
+<h2>12. You reached the bottom</h2>
+<p class="lead">If you can answer these five, you understand Dreaming. Think first, then open the answer.</p>
+<div class="quiz">
+<details><summary>Why is level 1 so small?</summary><div><p>Because the helper reads all of it before every chat. Small means quick, and it forces a choice about what really matters now.</p></div></details>
+<details><summary>Nia said “I might quit”. A card says 「I quit」. What happens?</summary><div><p>The program refuses it. Those exact words are not in the record.</p></div></details>
+<details><summary>A card hasn't been used for two years. Is it gone?</summary><div><p>No. It has sunk, maybe as far as the archive. Nia can still ask for it, and then it comes back up.</p></div></details>
+<details><summary>The helper dreams that Biscuit the cat can fly. Can that become a fact?</summary><div><p>No. A dream is never memory. At most, a card could say that the helper told her this dream.</p></div></details>
+<details><summary>Why have a program check the helper at all?</summary><div><p>Because the helper is clever but can be wrong, and a simple rule about exact words can't be talked into anything. Each does what it is good at.</p></div></details>
+</div>
+<h3 class="big" style="margin-bottom:.6rem">The real names of things</h3>
+<p>This page used simple words. If you read the project's other files, these are the names you'll meet.</p>
+<dl class="gl2">
+<div><dt>Agent</dt><dd>The AI helper: Claude Code, Codex or Grok.</dd></div>
+<div><dt>Session</dt><dd>One chat, from start to end.</dd></div>
+<div><dt>Session record</dt><dd>The full copy of a chat, with numbered lines.</dd></div>
+<div><dt>Block</dt><dd>One memory card.</dd></div>
+<div><dt>Summary</dt><dd>The new cards written from one session.</dd></div>
+<div><dt>Update, or “wrap up”</dt><dd>Sorting new cards into the levels.</dd></div>
+<div><dt>Recall</dt><dd>Using a deeper memory again, which brings it back up.</dd></div>
+<div><dt>Paused</dt><dd>A plan, question, fact or person that sank to level 4 while still open. It may be out of date.</dd></div>
+<div><dt>Loose end</dt><dd>A problem an update noticed but couldn't fix yet.</dd></div>
+<div><dt>Seal</dt><dd>Lock a card so no helper and no search can see it. Only its owner can lock or unlock it.</dd></div>
+<div><dt>Store</dt><dd>The folder with the logbook, cards and records.</dd></div>
+<div><dt>Doctor</dt><dd>A check-up that looks for anything broken. It changes nothing.</dd></div>
+</dl>
+<details><summary>If you want to look inside the code</summary><div><div class="wrap"><table class="lv"><thead><tr><th>Chapter</th><th>File</th></tr></thead><tbody>
+<tr><td>Copying chats down</td><td><code>memory-system/memsys/records.py</code>, <code>agents.py</code></td></tr>
+<tr><td>Writing and checking cards</td><td><code>wrapup.py</code>, <code>checks.py</code></td></tr>
+<tr><td>Sorting and sinking</td><td><code>night.py</code></td></tr>
+<tr><td>Finding</td><td><code>search.py</code>, <code>embed.py</code></td></tr>
+<tr><td>Fading</td><td><code>model.py</code></td></tr>
+<tr><td>The logbook</td><td><code>store.py</code></td></tr>
+<tr><td>Dreams and milestones</td><td><code>dream.py</code>, <code>milestones.py</code></td></tr>
+<tr><td>The app's window</td><td><code>renderer/</code>, <code>electron/</code></td></tr></tbody></table></div>
+<p style="margin-top:1rem">The full design, with every rule and formula, is in <a href="../memory-system/docs/DESIGN.md">DESIGN.md</a>. How to use it day to day is in the <a href="../memory-system/docs/GUIDE.md">guide</a>.</p></div></details>
+<p class="big">Dreaming was designed by Fangxin Mingdi and built with Claude Code. This page describes version 0.6.21.</p>
+</div></section>
+
+<script>
+(() => {
+  // The toy sea: small rooms, and the card used longest ago sinks first.
+  const room = [2, 3, 4, 5, 6, 7, Infinity];
+  const tint = ['#8fcbd9', '#66b0c4', '#4496ae', '#2b7a94', '#1c6079', '#12475e', '#0b3145'];
+  const life = ['Cat named Biscuit', 'Learned a drum roll', 'Lost a red glove', 'Tom is her teacher', 'Rain at the picnic', 'Wants to join a band', 'Baked flat bread', 'Drumstick broke', 'Saw a heron', 'Scared of solos', 'New blue bike', 'Best friend moved', 'Won at chess', 'Tooth fell out', 'Read under a blanket', 'Snow day', 'Played for Grandma', 'Found a fossil', 'Bad cold', 'Made a mixtape', 'Fixed the pedal', 'Spring show!', 'Slept in a tent', 'Hates olives', 'Painted the shed', 'Missed the bus', 'Taught Leo a beat', 'Broke a cup'];
+  const box = document.getElementById('seaBox'), msg = document.getElementById('msg');
+  let levels, day, clock, next, fresh;
+  const reset = () => { levels = room.map(() => []); day = 0; clock = 0; next = 0; fresh = null; };
+  const settle = () => {
+    const sunk = [];
+    for (let i = 0; i < 6; i++) while (levels[i].filter(c => !c.old).length > room[i]) {
+      const c = levels[i].reduce((a, b) => (b.used < a.used ? b : a));
+      levels[i].splice(levels[i].indexOf(c), 1); levels[i + 1].push(c); sunk.push([c.name, i + 2]);
+    }
+    return sunk;
+  };
+  const live = () => {
+    day++; const c = { name: life[next % life.length] + (next >= life.length ? ' ' + (Math.floor(next / life.length) + 1) : ''), used: ++clock }; next++;
+    levels[0].push(c); fresh = c; return [c, settle()];
+  };
+  const draw = () => {
+    box.replaceChildren(...levels.map((cards, i) => {
+      const row = document.createElement('div'); row.className = 'fl'; row.style.background = tint[i]; row.style.color = i < 3 ? '#0d2b3a' : '#f1fafc';
+      const b = document.createElement('b'); b.textContent = 'Level ' + (i + 1); const list = document.createElement('div');
+      for (const c of [...cards].sort((a, z) => z.used - a.used)) {
+        const el = document.createElement(c.old ? 'span' : 'button'); el.textContent = c.old ? 'Old copy: ' + c.name : c.name; el.className = c.old ? 'old' : c === fresh ? 'new' : '';
+        if (!c.old) { el.type = 'button'; el.onclick = () => remember(c, i); }
+        list.append(el);
+      }
+      row.append(b, list); return row;
+    }));
+  };
+  const last = s => { const m = new Map(s); const [n, l] = [...m].pop() || []; return n ? ` “${n}” sank to level ${l}.` : ' There was room for it.'; };
+  const remember = (c, i) => {
+    if (i === 0) { c.used = ++clock; fresh = c; msg.textContent = `“${c.name}” is already on level 1.`; draw(); return; }
+    levels[i].splice(levels[i].indexOf(c), 1); levels[6].push({ name: c.name, used: c.used, old: true });
+    const up = { name: c.name, used: ++clock }; levels[0].push(up); fresh = up; const s = settle();
+    msg.textContent = `You remembered “${c.name}”. It came up from level ${i + 1}, and its old copy went to the archive.` + last(s); draw();
+    box.querySelector('.new')?.focus({ preventScroll: true });
+  };
+  document.getElementById('day1').onclick = () => { const [c, s] = live(); msg.textContent = `Day ${day}: a new card, “${c.name}”.` + last(s); draw(); };
+  document.getElementById('day7').onclick = () => { for (let i = 0; i < 7; i++) live(); msg.textContent = `Day ${day}: seven new cards came in, and older ones made room.`; draw(); };
+  document.getElementById('again').onclick = () => { reset(); for (let i = 0; i < 6; i++) live(); day = 0; fresh = null; msg.textContent = 'Press “Live one day” to begin.'; draw(); };
+  document.getElementById('again').click();
+
+  const line = "I might play the drums in the spring show, if Tom says I'm ready.", input = document.getElementById('quote'), out = document.getElementById('verdict');
+  const check = () => {
+    const q = input.value.replace(/[‘’]/g, "'").trim();
+    const ok = q && line.includes(q); out.className = q ? (ok ? 'ok' : 'no') : '';
+    out.textContent = !q ? 'Type a quote to check it.' : ok ? 'Accepted: these exact words are in the record.' : 'Refused: these exact words are not in the record.';
+  };
+  input.oninput = check; document.querySelectorAll('[data-q]').forEach(b => { b.onclick = () => { input.value = b.dataset.q; check(); }; }); check();
+})();
+</script>
+</body>
+</html>
